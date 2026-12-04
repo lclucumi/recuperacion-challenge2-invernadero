@@ -15,7 +15,9 @@ java -cp build/classes/java/main Invernadero 20 30 si
 ```
 En Windows PowerShell, reemplaza los dos comandos Gradle por `./gradlew.bat clean test` y `./gradlew.bat classes`; no necesitas `chmod`. El comando Java es el mismo. Inicialmente aparecerá «Regla de riego pendiente de implementar». Una prueba verde inicial solo indica que se detecta ese estado pendiente, no que la regla funcione.
 
-## Rama y Pull Request
+## Activar Actions, rama y Pull Request
+
+La plantilla `plantilla-ci.yml.txt` es un ejemplo ya preparado. Copia su contenido a `.github/workflows/ci.yml` antes de publicar tus cambios; GitHub Actions detecta el archivo YAML en esa carpeta. Si Actions está deshabilitado o no tienes permiso para añadir workflows, avisa a la docente.
 
 Si tienes acceso de escritura, crea una rama y publícala en este repositorio. Si no, consulta con la docente si usarás un fork y si está habilitado para este repositorio privado. No trabajes directamente sobre `main`.
 ```sh
