@@ -6,4 +6,4 @@ RUN mkdir -p /clases && javac -encoding UTF-8 -d /clases src/*.java
 FROM eclipse-temurin:21-jre
 WORKDIR /aplicacion
 COPY --from=compilacion /clases ./clases
-ENTRYPOINT ["java", "-cp", "clases", "Invernadero"]
+ENTRYPOINT ["java", "-cp", "clases", "MesaAyuda"]
