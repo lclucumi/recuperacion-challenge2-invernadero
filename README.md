@@ -1,39 +1,41 @@
-# Recuperación challenge 2: invernadero inteligente
+# Recuperación challenge 2: mesa de ayuda universitaria
 
-La base compila, pero la decisión de riego aún no está implementada. Lee [CHALLENGE.md](CHALLENGE.md) para conocer la regla, pruebas, acciones y entrega. El ejemplo usa datos de riego ficticios.
+El programa compila y recibe datos, pero aún no clasifica solicitudes. Lee [CHALLENGE.md](CHALLENGE.md) para conocer reglas, pruebas y entrega. Aunque la dirección del repositorio diga «invernadero», el reto vigente es **mesa de ayuda**.
 
 ## Preparación y ejecución
 
-Necesitas JDK 21, Git, Docker funcionando y conexión a internet para descargar Gradle, dependencias e imágenes si no están disponibles. Clona el repositorio. Solicita acceso a la docente si el repositorio es privado. Abre la terminal en la raíz.
+Necesitas JDK 21, Git, Docker funcionando y conexión a internet para las primeras descargas. Si el repositorio es privado, solicita acceso a la docente. Clona y abre una terminal en la raíz del proyecto.
 
 En macOS/Linux:
 ```sh
 chmod +x gradlew
 ./gradlew clean test
 ./gradlew classes
-java -cp build/classes/java/main Invernadero 20 30 si
+java -cp build/classes/java/main MesaAyuda 25 si no
 ```
-En Windows PowerShell, reemplaza los dos comandos Gradle por `./gradlew.bat clean test` y `./gradlew.bat classes`; no necesitas `chmod`. El comando Java es el mismo. Inicialmente aparecerá «Regla de riego pendiente de implementar». Una prueba verde inicial solo indica que se detecta ese estado pendiente, no que la regla funcione.
+En PowerShell de Windows utiliza `./gradlew.bat clean test` y `./gradlew.bat classes` en lugar de los comandos Gradle anteriores; no necesitas `chmod`. El comando Java es el mismo. Inicialmente se muestra «Clasificación pendiente de implementar». Una prueba verde inicial solo confirma ese comportamiento pendiente.
 
-## Activar Actions, rama y Pull Request
+## Activar Actions y publicar
 
-La plantilla `plantilla-ci.yml.txt` es un ejemplo ya preparado. Copia su contenido a `.github/workflows/ci.yml` antes de publicar tus cambios; GitHub Actions detecta el archivo YAML en esa carpeta. Si Actions está deshabilitado o no tienes permiso para añadir workflows, avisa a la docente.
+Crea una rama propia desde `main`. La plantilla `plantilla-ci.yml.txt` ya está preparada: copia su contenido en `.github/workflows/ci.yml` antes de publicar. Si Actions está deshabilitado o no tienes permiso para añadir workflows, avisa a la docente. No trabajes directamente en `main`.
 
-Si tienes acceso de escritura, crea una rama y publícala en este repositorio. Si no, consulta con la docente si usarás un fork y si está habilitado para este repositorio privado. No trabajes directamente sobre `main`.
 ```sh
 git switch -c recuperacion/tu-nombre
 git add .
-git commit -m "Implementa y prueba decision de riego"
+git commit -m "Implementa clasificacion de solicitudes"
 git push -u origin recuperacion/tu-nombre
 ```
-Abre un Pull Request hacia `main`, no hagas merge y entrega su enlace junto con la información solicitada en el challenge.
 
-## Imagen y contenedor
+Si tienes acceso de escritura, publica la rama en este repositorio. Si no, consulta a la docente sobre el uso de un fork. Abre un Pull Request hacia `main` sin hacer merge y entrega el enlace con la información solicitada.
 
-El Dockerfile proporcionado compila el código actual dentro de la construcción de la imagen. En la primera ejecución puede descargar imágenes base de internet. Desde la raíz:
+## Docker
+
+El Dockerfile compila el código dentro de la imagen. La primera vez podría descargar imágenes base de internet:
+
 ```sh
-docker build -t invernadero:1.0 .
-docker run --rm invernadero:1.0 20 30 si
-docker run --rm invernadero:1.0 30 30 si
+docker build -t mesa-ayuda:1.0 .
+docker run --rm mesa-ayuda:1.0 25 si no
+docker run --rm mesa-ayuda:1.0 19 no no
 ```
-Después de implementar la regla deben aparecer `ACTIVAR RIEGO` y `NO ACTIVAR RIEGO`. Tras cambiar código vuelve a construir la imagen. `--rm` elimina el contenedor al terminar, no la imagen.
+
+Después de implementar la clasificación, deben mostrarse respectivamente `URGENTE` y `NORMAL`. Si cambias código, reconstruye la imagen. `--rm` elimina el contenedor al finalizar, no la imagen.
