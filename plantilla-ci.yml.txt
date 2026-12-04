@@ -1,0 +1,20 @@
+name: Pruebas Java
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Ejecutar pruebas
+        run: bash gradlew clean test
+      - name: Conservar reporte si existe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-pruebas
+          path: build/reports/tests/test/
+          if-no-files-found: warn
